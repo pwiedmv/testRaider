@@ -1,0 +1,72 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+# Unix-style newlines with a newline ending every file
+[*]
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+trim_trailing_whitespace = true
+
+# Code files
+[*.{py,java,js,ts,jsx,tsx,go,rs,c,cpp,h,hpp}]
+indent_style = space
+indent_size = 4
+
+# Python
+[*.py]
+indent_size = 4
+max_line_length = 88
+
+# Java
+[*.java]
+indent_size = 4
+max_line_length = 120
+
+# JavaScript/TypeScript
+[*.{js,ts,jsx,tsx}]
+indent_size = 2
+
+# Web files
+[*.{html,css,scss,sass,less}]
+indent_style = space
+indent_size = 2
+
+# Configuration files
+[*.{json,yaml,yml,toml}]
+indent_style = space
+indent_size = 2
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# Shell scripts
+[*.{sh,bash,zsh}]
+indent_style = space
+indent_size = 2
+
+# Makefiles
+[Makefile]
+indent_style = tab
+
+# XML
+[*.{xml,xsd,xsl}]
+indent_size = 2
+
+# SQL
+[*.sql]
+indent_size = 2
+
+# Gherkin feature files
+[*.feature]
+indent_style = space
+indent_size = 2
+
+# PlantUML
+[*.puml]
+indent_style = space
+indent_size = 2

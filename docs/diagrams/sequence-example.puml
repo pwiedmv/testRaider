@@ -1,0 +1,48 @@
+@startuml sequence-example
+title User Authentication Sequence
+
+actor User
+participant "Web App" as WebApp
+participant "API Gateway" as Gateway
+participant "Auth Service" as Auth
+participant "Database" as DB
+participant "JIRA" as JIRA
+
+User -> WebApp: Enter credentials
+activate WebApp
+
+WebApp -> Gateway: POST /api/auth/login
+activate Gateway
+
+Gateway -> Auth: Authenticate user
+activate Auth
+
+Auth -> DB: Query user credentials
+activate DB
+DB --> Auth: User data
+deactivate DB
+
+alt Credentials Valid
+    Auth -> Auth: Generate JWT token
+    Auth --> Gateway: Token + User info
+    Gateway --> WebApp: 200 OK with token
+    WebApp -> WebApp: Store token
+    
+    ' Optional: Log to JIRA
+    WebApp -> JIRA: Log successful login
+    activate JIRA
+    JIRA --> WebApp: Logged
+    deactivate JIRA
+    
+    WebApp --> User: Redirect to dashboard
+else Invalid Credentials
+    Auth --> Gateway: 401 Unauthorized
+    Gateway --> WebApp: Error response
+    WebApp --> User: Show error message
+end
+
+deactivate Auth
+deactivate Gateway
+deactivate WebApp
+
+@enduml

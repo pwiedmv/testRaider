@@ -1,0 +1,53 @@
+@startuml deployment-example
+
+title Deployment Diagram Example
+
+' Define nodes
+node "Client Device" as client {
+    component "Web Browser" as browser
+}
+
+node "AWS Cloud" as aws {
+    node "Application Server" as appserver {
+        component "Application" as app
+        component "API Gateway" as api
+    }
+    
+    node "Database Server" as dbserver {
+        database "PostgreSQL" as db
+    }
+    
+    node "Cache Layer" as cache {
+        component "Redis" as redis
+    }
+}
+
+node "External Services" as external {
+    component "JIRA" as jira
+    component "Confluence" as confluence
+    component "Context7" as context7
+}
+
+' Define relationships
+browser --> api : HTTPS
+api --> app : Internal
+app --> db : SQL
+app --> redis : Cache
+app --> jira : REST API
+app --> confluence : REST API
+app --> context7 : MCP Protocol
+
+' Notes
+note right of api
+  All external traffic
+  goes through API Gateway
+  with authentication
+end note
+
+note bottom of db
+  Encrypted at rest
+  Regular backups
+  Read replicas for scaling
+end note
+
+@enduml

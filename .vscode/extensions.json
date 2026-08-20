@@ -1,0 +1,79 @@
+{
+  "recommendations": [
+    // GitHub Copilot
+    "vscode.github",
+    "github.vscode-github-actions",
+    "vscode.github-authentication",
+    "github.copilot",
+    "github.copilot-chat",
+
+    // Python Development
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.black-formatter",
+    "ms-python.isort",
+
+    // Java Development
+    "redhat.java",
+    "vscjava.vscode-java-debug",
+    "vscjava.vscode-java-test",
+    "vscjava.vscode-maven",
+    "vscjava.vscode-gradle",
+
+    // Testing and BDD
+    "alexkrechik.cucumberautocomplete",
+    "stevejpurves.cucumber",
+
+    // Documentation and Diagrams
+    "jebbs.plantuml",
+    "vscode.markdown-language-features",
+    "yzhang.markdown-all-in-one",
+    "DavidAnson.vscode-markdownlint",
+
+    // Code Quality and Security
+    "github.vscode-codeql",
+    "sonarsource.sonarlint-vscode",
+    "timonwong.shellcheck",
+
+    // Git
+    "vscode.git",
+    "vscode.git-base",
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github",
+
+    // General Productivity
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "aaron-bond.better-comments",
+    "wayou.vscode-todo-highlight",
+    "mechatroner.rainbow-csv",
+
+    // YAML and JSON
+    "redhat.vscode-yaml",
+    "tamasfe.even-better-toml",
+
+    // API Development
+    "humao.rest-client",
+
+    // Container Development
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.remote-containers"
+  ],
+  "unwantedRecommendations": [
+    // List extensions that should not be used
+    "hookyqr.beautify",
+    "openai.openai-codex",
+    "openai.chatgpt",
+    "claude.claude-dev",
+    "anthropic.claude-dev",
+    "claude.ai",
+    "anthropic.claude",
+    "saoudrizwan.claude-dev",
+    "continue.continue",
+    "tabnine.tabnine-vscode",
+    "codeium.codeium",
+    "sourcegraph.cody-ai",
+    "amazonwebservices.codewhisperer-for-command-line-companion",
+    "roocode.roocode"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/config.json",
+  "servers": {
+    "atlassian": {
+    "atlassian": {
+			"url": "https://mcp.atlassian.com/v1/sse",
+			"type": "sse",
+      "env": {
+        "ATLASSIAN_URL": "${ATLASSIAN_URL}",
+        "ATLASSIAN_USER_EMAIL": "${ATLASSIAN_USER_EMAIL}",
+        "ATLASSIAN_API_TOKEN": "${ATLASSIAN_API_TOKEN}",
+        "JIRA_PROJECT_KEY": "${JIRA_PROJECT_KEY}",
+        "CONFLUENCE_SPACE_KEY": "${CONFLUENCE_SPACE_KEY}"
+      },
+      "description": "Atlassian MCP Server for JIRA and Confluence integration"
+    },
+    "aws-kb": {
+      "url": "https://knowledge-mcp.global.api.aws",
+      "type": "http",
+      "description": "AWS Knowledge Base MCP Server for accessing AWS Bedrock Knowledge Bases"
+    },
+    "io.github.upstash/context7": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"@upstash/context7-mcp@1.0.31"
+			],
+			"env": {
+				"CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+			},
+			"gallery": "https://api.mcp.github.com",
+			"version": "1.0.31"
+    }
+  },
+  "defaults": {
+    "timeout": 30000,
+    "retries": 3,
+    "logLevel": "info"
+  },
+  "security": {
+    "validateCertificates": true,
+    "allowedHosts": [
+      "*.atlassian.net",
+      "*.amazonaws.com",
+      "context7.io"
+    ]
+  }
+}

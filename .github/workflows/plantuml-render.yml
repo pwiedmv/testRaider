@@ -1,0 +1,86 @@
+---
+name: PlantUML Diagram Rendering
+
+'on':
+  push:
+    branches: [main, develop]
+    paths:
+      - '**/*.puml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - '**/*.puml'
+  workflow_dispatch:
+
+jobs:
+  render-plantuml:
+    name: Render PlantUML Diagrams
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Find PlantUML files
+        id: find-files
+        run: |
+          echo "Finding all .puml files..."
+          PUML_FILES=$(find . -type f -name "*.puml" | tr '\n' ' ')
+          echo "Found files: $PUML_FILES"
+          echo "puml_files=$PUML_FILES" >> $GITHUB_OUTPUT
+          if [ -z "$PUML_FILES" ]; then
+            echo "has_files=false" >> $GITHUB_OUTPUT
+          else
+            echo "has_files=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Generate PNG diagrams
+        if: steps.find-files.outputs.has_files == 'true'
+        run: |
+          echo "Generating PNG files from PlantUML diagrams..."
+          # Process each .puml file individually for reliability
+          while IFS= read -r -d '' file; do
+            echo "Processing: $file"
+            docker run --rm -v $(pwd):/data \
+              plantuml/plantuml:latest -tpng "/data/${file#./}"
+          done < <(find . -type f -name "*.puml" -print0)
+          echo "PNG generation complete"
+
+          # Fix file ownership (Docker runs as root)
+          sudo chown -R runner:runner . || true
+          echo "Fixed file ownership"
+
+      - name: List generated files
+        if: steps.find-files.outputs.has_files == 'true'
+        run: |
+          echo "Generated PNG files:"
+          find . -type f -name "*.png" | sort
+
+      - name: Check for changes
+        id: check-changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email \
+            'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "Changes detected"
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push changes
+        if: |
+          steps.check-changes.outputs.has_changes == 'true' &&
+          github.event_name != 'pull_request'
+        run: |
+          git commit -m \
+            "🤖 Auto-generate PlantUML diagram images [skip ci]"
+          git push
